@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheBuff Streams — Legal Sports Streaming Guide | Watch Every Game Online</title>
+<meta name="description" content="Looking for Buffstreams? Find every game legally. Real-time schedule + which app carries it. NFL, NBA, NHL, Soccer & more. Free & paid options.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Saira:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ─── RESET & TOKENS ──────────────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:         #080C10;
+  --bg2:        #0D1218;
+  --bg3:        #111820;
+  --border:     rgba(255,255,255,0.06);
+  --border2:    rgba(255,255,255,0.12);
+  --red:        #E8213A;
+  --red-dim:    rgba(232,33,58,0.15);
+  --red-glow:   rgba(232,33,58,0.4);
+  --amber:      #F59E0B;
+  --amber-dim:  rgba(245,158,11,0.12);
+  --green:      #10B981;
+  --green-dim:  rgba(16,185,129,0.12);
+  --blue:       #3B82F6;
+  --blue-dim:   rgba(59,130,246,0.12);
+  --text:       #E8EDF2;
+  --muted:      #5A6676;
+  --label:      #8A96A8;
+  --white:      #FFFFFF;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'Saira', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── CUSTOM CURSOR ───────────────────────────────────────────────────────── */
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--red);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(232,33,58,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+/* ─── NOISE OVERLAY ───────────────────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.028;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── NAV ─────────────────────────────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 0 32px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(8,12,16,0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: 1px;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--red); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--label);
+  text-decoration: none;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--red) !important;
+  color: var(--white) !important;
+  padding: 8px 18px;
+  border-radius: 3px;
+  font-weight: 500 !important;
+}
+
+.nav-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--green);
+  letter-spacing: 1px;
+}
+.live-dot {
+  width: 7px; height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulseG 2s infinite;
+}
+@keyframes pulseG {
+  0%,100% { opacity:1; box-shadow: 0 0 0 0 rgba(16,185,129,0.4); }
+  50%      { opacity:0.7; box-shadow: 0 0 0 5px rgba(16,185,129,0); }
+}
+
+/* ─── TICKER ──────────────────────────────────────────────────────────────── */
+.ticker-wrap {
+  background: var(--red);
+  overflow: hidden;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  margin-top: 60px;
+  position: relative;
+  z-index: 1;
+}
+.ticker-track {
+  display: flex;
+  animation: ticker 32s linear infinite;
+  white-space: nowrap;
+}
+.ticker-item {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.9);
+  padding: 0 32px;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+.ticker-sep { color: rgba(255,255,255,0.35); }
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─── HERO ────────────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: calc(100vh - 94px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 32px 60px;
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, black 40%, transparent 100%);
+}
+
+.hero-glow-1 {
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(232,33,58,0.12) 0%, transparent 70%);
+  top: -100px; left: -100px;
+  pointer-events: none;
+}
+.hero-glow-2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+  bottom: 0; right: 100px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-eyebrow-line { width: 32px; height: 2px; background: var(--red); }
+.hero-eyebrow-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--red);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 10vw, 140px);
+  line-height: 0.92;
+  margin-bottom: 8px;
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+.hero-headline .l1 { display: block; color: var(--white); }
+.hero-headline .l2 { display: block; color: var(--red); }
+.hero-headline .l3 { display: block; color: var(--white); }
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--label);
+  line-height: 1.7;
+  max-width: 520px;
+  margin: 24px 0 36px;
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+.hero-sub strong { color: var(--white); }
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 48px;
+  animation: fadeUp 0.7s ease 0.3s both;
+}
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  border: 1px solid;
+}
+.pg { color: var(--green);  background: var(--green-dim); border-color: rgba(16,185,129,0.25); }
+.pr { color: var(--red);    background: var(--red-dim);   border-color: rgba(232,33,58,0.25); }
+.pa { color: var(--amber);  background: var(--amber-dim); border-color: rgba(245,158,11,0.25); }
+.pb { color: var(--blue);   background: var(--blue-dim);  border-color: rgba(59,130,246,0.25); }
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  animation: fadeUp 0.7s ease 0.4s both;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--red);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 14px 28px;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+  border: none;
+  cursor: none;
+}
+.btn-primary:hover { background: #c41a30; transform: translateY(-1px); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 14px 28px;
+  border-radius: 3px;
+  text-decoration: none;
+  border: 1px solid var(--border2);
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  cursor: none;
+}
+.btn-secondary:hover { border-color: rgba(255,255,255,0.3); color: var(--white); transform: translateY(-1px); }
+
+/* ─── SPORT FILTERS ───────────────────────────────────────────────────────── */
+.filters-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 32px 0;
+  position: relative;
+  z-index: 1;
+}
+.sport-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sport-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 3px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--label);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all 0.2s;
+}
+.sport-btn:hover, .sport-btn.active {
+  background: var(--red-dim);
+  border-color: rgba(232,33,58,0.4);
+  color: var(--white);
+}
+
+/* ─── SCHEDULE ────────────────────────────────────────────────────────────── */
+.schedule-section {
+  position: relative;
+  z-index: 1;
+  padding: 32px 32px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+.section-title-block { display: flex; align-items: center; gap: 14px; }
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  letter-spacing: 1px;
+  color: var(--white);
+}
+.section-line { flex: 1; height: 1px; background: var(--border); margin-left: 20px; }
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+.game-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s;
+  animation: fadeUp 0.5s ease both;
+  cursor: none;
+}
+.game-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.game-card.live-card { border-color: rgba(232,33,58,0.3); }
+.game-card.live-card:hover { border-color: rgba(232,33,58,0.6); }
+.game-card:nth-child(1){animation-delay:.05s}
+.game-card:nth-child(2){animation-delay:.10s}
+.game-card:nth-child(3){animation-delay:.15s}
+.game-card:nth-child(4){animation-delay:.20s}
+.game-card:nth-child(5){animation-delay:.25s}
+.game-card:nth-child(6){animation-delay:.30s}
+
+.game-card-top {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.game-league {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.status-live {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--red);
+  letter-spacing: 1px;
+}
+.dot-live {
+  width: 6px; height: 6px;
+  background: var(--red);
+  border-radius: 50%;
+  animation: pulseR 1.5s infinite;
+}
+@keyframes pulseR { 0%,100%{opacity:1}50%{opacity:0.3} }
+.status-upcoming {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.game-card-body { padding: 16px; }
+.game-matchup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+.team-emoji { font-size: 28px; }
+.team-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text);
+  text-align: center;
+}
+.team-record {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+}
+.vs-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+}
+.vs-text { font-family: var(--font-display); font-size: 18px; color: var(--muted); }
+.vs-score { font-family: var(--font-display); font-size: 26px; color: var(--white); letter-spacing: 2px; }
+.vs-time { font-family: var(--font-mono); font-size: 13px; color: var(--label); letter-spacing: 1px; }
+
+.game-card-footer {
+  padding: 10px 16px;
+  background: rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.platform-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text);
+}
+.platform-icon {
+  width: 20px; height: 20px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--font-body);
+  flex-shrink: 0;
+}
+.badge-free {
+  background: var(--green-dim);
+  color: var(--green);
+  border: 1px solid rgba(16,185,129,0.25);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 3px 7px;
+  border-radius: 2px;
+  letter-spacing: 1px;
+}
+.badge-paid {
+  background: var(--amber-dim);
+  color: var(--amber);
+  border: 1px solid rgba(245,158,11,0.25);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 3px 7px;
+  border-radius: 2px;
+  letter-spacing: 1px;
+}
+.watch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: var(--red);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.2s;
+  cursor: none;
+  border: none;
+  letter-spacing: 0.5px;
+}
+.watch-btn:hover { background: #c41a30; }
+
+/* ─── VPN BANNER ──────────────────────────────────────────────────────────── */
+.vpn-banner {
+  max-width: 1100px;
+  margin: 0 auto 80px;
+  padding: 0 32px;
+  position: relative;
+  z-index: 1;
+}
+.vpn-banner-inner {
+  background: linear-gradient(135deg, rgba(232,33,58,0.1), rgba(59,130,246,0.08));
+  border: 1px solid rgba(232,33,58,0.25);
+  border-radius: 6px;
+  padding: 28px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.vpn-left { display: flex; align-items: center; gap: 20px; }
+.vpn-icon { font-size: 36px; flex-shrink: 0; }
+.vpn-text h3 { font-family: var(--font-display); font-size: 24px; color: var(--white); margin-bottom: 4px; }
+.vpn-text p { font-size: 13px; color: var(--label); line-height: 1.6; max-width: 480px; }
+.vpn-text p strong { color: var(--amber); }
+
+/* ─── HOW IT WORKS ────────────────────────────────────────────────────────── */
+.how-section {
+  position: relative;
+  z-index: 1;
+  padding: 0 32px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 32px;
+}
+.step {
+  background: var(--bg2);
+  padding: 36px 32px;
+  transition: background 0.2s;
+  cursor: none;
+}
+.step:hover { background: var(--bg3); }
+.step-num { font-family: var(--font-display); font-size: 72px; color: rgba(232,33,58,0.12); line-height:1; margin-bottom:16px; display:block; }
+.step-icon { font-size:28px; margin-bottom:12px; display:block; }
+.step-title { font-weight:600; font-size:17px; color:var(--white); margin-bottom:8px; }
+.step-desc { font-size:13px; color:var(--label); line-height:1.7; }
+
+/* ─── PLATFORMS ───────────────────────────────────────────────────────────── */
+.platforms-section {
+  position: relative;
+  z-index: 1;
+  padding: 0 32px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(6,1fr);
+  gap: 10px;
+  margin-top: 32px;
+}
+.platform-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: border-color 0.25s, transform 0.25s;
+  cursor: none;
+  text-decoration: none;
+}
+.platform-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.platform-logo {
+  width: 44px; height: 44px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--white);
+}
+.platform-name { font-family: var(--font-mono); font-size: 9px; color: var(--label); letter-spacing:1px; text-align:center; }
+.platform-price { font-family: var(--font-mono); font-size: 10px; color: var(--green); text-align: center; }
+
+/* ─── FREE STREAMS ────────────────────────────────────────────────────────── */
+.free-section {
+  position: relative;
+  z-index: 1;
+  padding: 0 32px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.free-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+.free-card {
+  background: var(--bg2);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: 4px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+.free-card::before {
+  content: 'FREE';
+  position: absolute;
+  top: 14px; right: 14px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--green);
+  letter-spacing: 2px;
+  background: var(--green-dim);
+  border: 1px solid rgba(16,185,129,0.3);
+  padding: 3px 7px;
+  border-radius: 2px;
+}
+.free-card:hover { border-color: rgba(16,185,129,0.4); }
+.free-card-icon { font-size:28px; margin-bottom:12px; display:block; }
+.free-card-name { font-weight:600; font-size:16px; color:var(--white); margin-bottom:6px; }
+.free-card-desc { font-size:12px; color:var(--label); line-height:1.6; }
+
+/* ─── FAQ ─────────────────────────────────────────────────────────────────── */
+.faq-section {
+  position: relative;
+  z-index: 1;
+  padding: 0 32px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.faq-list { margin-top:32px; display:flex; flex-direction:column; gap:2px; }
+.faq-item {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.faq-q {
+  width:100%; background:none; border:none;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: none;
+  text-align: left;
+}
+.faq-q-text { font-weight:500; font-size:15px; color:var(--text); }
+.faq-icon { font-family:var(--font-mono); font-size:20px; color:var(--red); flex-shrink:0; transition:transform 0.3s; line-height:1; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a { max-height:0; overflow:hidden; transition: max-height 0.35s ease; }
+.faq-a-inner {
+  padding: 0 24px 20px;
+  font-size:14px; color:var(--label); line-height:1.75;
+  border-top: 1px solid var(--border);
+}
+.faq-a-inner a { color:var(--red); text-decoration:none; }
+.faq-item.open .faq-a { max-height: 300px; }
+
+/* ─── FOOTER ──────────────────────────────────────────────────────────────── */
+footer {
+  position:relative; z-index:1;
+  border-top: 1px solid var(--border);
+  padding: 48px 32px 32px;
+}
+.footer-inner { max-width:1100px; margin:0 auto; }
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+.footer-brand p { font-size:13px; color:var(--muted); line-height:1.7; margin-top:12px; max-width:300px; }
+.footer-col h4 { font-family:var(--font-mono); font-size:10px; color:var(--label); letter-spacing:2px; text-transform:uppercase; margin-bottom:16px; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-col a { font-size:13px; color:var(--muted); text-decoration:none; transition:color 0.2s; }
+.footer-col a:hover { color:var(--white); }
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-bottom p { font-family:var(--font-mono); font-size:10px; color:var(--muted); letter-spacing:0.5px; }
+.footer-disclaimer {
+  font-size:11px; color:var(--muted); line-height:1.6;
+  margin-top:16px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  opacity: 0.7;
+}
+
+/* ─── ANIMATIONS ──────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────────────────────────────── */
+@media (max-width:900px) {
+  .nav-links { display:none; }
+  .platforms-grid { grid-template-columns: repeat(3,1fr); }
+  .steps-grid { grid-template-columns:1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width:640px) {
+  nav { padding:0 20px; }
+  .nav-links { display:none; }
+  .hero,.schedule-section,.vpn-banner,.how-section,.platforms-section,.free-section,.faq-section { padding-left:20px; padding-right:20px; }
+  .filters-wrap { padding:20px 20px 0; }
+  .platforms-grid { grid-template-columns: repeat(2,1fr); }
+  .footer-top { grid-template-columns:1fr; }
+  .vpn-banner-inner { flex-direction:column; align-items:flex-start; }
+  .games-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">The<span>Buff</span>Streams</a>
+  <ul class="nav-links">
+    <li><a href="index.html#schedule">Schedule</a></li>
+    <li><a href="watch-nfl-online-free-legal.html">NFL</a></li>
+    <li><a href="watch-nba-online-free-legal.html">NBA</a></li>
+    <li><a href="watch-mlb-online-free-legal.html">MLB</a></li>
+    <li><a href="watch-soccer-online-legal.html">Soccer</a></li>
+    <li><a href="buffstreams-alternatives-legal.html">Alternatives</a></li>
+    <li><a href="free-legal-sports-streaming-sites.html">Free</a></li>
+    <li><a href="best-vpn-sports-streaming.html">VPN Guide</a></li>
+    <li><a href="beat-sports-blackouts-legal.html" class="nav-cta">Beat Blackouts →</a></li>
+  </ul>
+  <div class="nav-live">
+    <div class="live-dot"></div>
+    <span>14 LIVE NOW</span>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">🏀 Lakers vs Rockets — ESPN+ — 10:00 PM ET</span>
+    <span class="ticker-item ticker-sep">///</span>
+    <span class="ticker-item">⚽ Atlético Madrid vs Arsenal — Paramount+ — LIVE 67'</span>
+    <span class="ticker-item ticker-sep">///</span>
+    <span class="ticker-item">🏒 Flyers vs Penguins — ESPN+ — 7:30 PM ET</span>
+    <span class="ticker-item ticker-sep">///</span>
+    <span class="ticker-item">⚾ Dodgers vs Marlins — Apple TV+ — LIVE Bot 5th</span>
+    <span class="ticker-item ticker-sep">///</span>
+    <span class="ticker-item">🏀 Cavaliers vs Raptors — TNT — 7:30 PM ET</span>
+    <span class="ticker-item ticker-sep">///</span>
+    <span class="ticker-item">🏒 Lightning vs Canadiens — ESPN+ — 7:00 PM ET</span>
+    <span class="ticker-item ticker-sep">///</span>
+    <span class="ticker-item">🏀 Lakers vs Rockets — ESPN+ — 10:00 PM ET</span>
+    <span class="ticker-item ticker-sep">///</span>
+    <span class="ticker-item">⚽ Atlético Madrid vs Arsenal — Paramount+ — LIVE 67'</span>
+    <span class="ticker-item ticker-sep">///</span>
+    <span class="ticker-item">🏒 Flyers vs Penguins — ESPN+ — 7:30 PM ET</span>
+    <span class="ticker-item ticker-sep">///</span>
+    <span class="ticker-item">⚾ Dodgers vs Marlins — Apple TV+ — LIVE Bot 5th</span>
+    <span class="ticker-item ticker-sep">///</span>
+    <span class="ticker-item">🏀 Cavaliers vs Raptors — TNT — 7:30 PM ET</span>
+    <span class="ticker-item ticker-sep">///</span>
+    <span class="ticker-item">🏒 Lightning vs Canadiens — ESPN+ — 7:00 PM ET</span>
+    <span class="ticker-item ticker-sep">///</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Legal Buffstreams Alternative — 100% Safe</span>
+    </div>
+    <h1 class="hero-headline">
+      <span class="l1">Find Every</span>
+      <span class="l2">Game.</span>
+      <span class="l3">Watch Legally.</span>
+    </h1>
+    <p class="hero-sub">
+      Real-time schedule of every game tonight with the exact legal platform carrying it.
+      Free and paid options. No piracy. No risk. <strong>Just sports.</strong>
+    </p>
+    <div class="hero-pills">
+      <span class="pill pg">✓ Zero pirated content</span>
+      <span class="pill pg">✓ DMCA safe</span>
+      <span class="pill pa">⚡ VPN blackout guide</span>
+      <span class="pill pb">📺 50+ legal platforms</span>
+      <span class="pill pr">🔴 Live scores</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#schedule" class="btn-primary">→ See Tonight's Games</a>
+      <a href="buffstreams-alternatives-legal.html" class="btn-secondary">Buffstreams Alternatives ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- SPORT FILTERS -->
+<div class="filters-wrap">
+  <div class="sport-filters" id="sportFilters">
+    <button class="sport-btn active" data-sport="all">🏆 All Sports</button>
+    <button class="sport-btn" data-sport="nfl">🏈 NFL</button>
+    <button class="sport-btn" data-sport="nba">🏀 NBA</button>
+    <button class="sport-btn" data-sport="nhl">🏒 NHL</button>
+    <button class="sport-btn" data-sport="mlb">⚾ MLB</button>
+    <button class="sport-btn" data-sport="soccer">⚽ Soccer</button>
+    <button class="sport-btn" data-sport="boxing">🥊 Boxing/MMA</button>
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<section class="schedule-section" id="schedule">
+  <div class="section-header">
+    <div class="section-title-block">
+      <span class="section-tag">Apr 30, 2026</span>
+      <h2 class="section-title">Tonight's Games</h2>
+    </div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="games-grid" id="gamesGrid">
+
+    <!-- LIVE: Atlético vs Arsenal -->
+    <div class="game-card live-card" data-sport="soccer">
+      <div class="game-card-top">
+        <span class="game-league">UEFA Champions League</span>
+        <span class="status-live"><span class="dot-live"></span> LIVE · 67'</span>
+      </div>
+      <div class="game-card-body">
+        <div class="game-matchup">
+          <div class="team">
+            <span class="team-emoji">🔴⚪</span>
+            <span class="team-name">Atlético Madrid</span>
+            <span class="team-record">2nd LaLiga</span>
+          </div>
+          <div class="vs-block"><span class="vs-score">1 — 2</span></div>
+          <div class="team">
+            <span class="team-emoji">🔴⚪</span>
+            <span class="team-name">Arsenal</span>
+            <span class="team-record">PL Leaders</span>
+          </div>
+        </div>
+      </div>
+      <div class="game-card-footer">
+        <div class="platform-badge">
+          <div class="platform-icon" style="background:#0052CC;">P+</div>
+          Paramount+
+        </div>
+        <span class="badge-paid">PAID</span>
+        <a href="watch-soccer-online-legal.html" class="watch-btn">Watch →</a>
+      </div>
+    </div>
+
+    <!-- LIVE: Dodgers vs Marlins -->
+    <div class="game-card live-card" data-sport="mlb">
+      <div class="game-card-top">
+        <span class="game-league">MLB</span>
+        <span class="status-live"><span class="dot-live"></span> LIVE · Bot 5th</span>
+      </div>
+      <div class="game-card-body">
+        <div class="game-matchup">
+          <div class="team">
+            <span class="team-emoji">💙</span>
+            <span class="team-name">LA Dodgers</span>
+            <span class="team-record">24-8</span>
+          </div>
+          <div class="vs-block"><span class="vs-score">4 — 1</span></div>
+          <div class="team">
+            <span class="team-emoji">🐟</span>
+            <span class="team-name">Miami Marlins</span>
+            <span class="team-record">11-21</span>
+          </div>
+        </div>
+      </div>
+      <div class="game-card-footer">
+        <div class="platform-badge">
+          <div class="platform-icon" style="background:#000;">🍎</div>
+          Apple TV+
+        </div>
+        <span class="badge-free">FREE</span>
+        <a href="watch-mlb-online-free-legal.html" class="watch-btn">Watch →</a>
+      </div>
+    </div>
+
+    <!-- Cavaliers vs Raptors -->
+    <div class="game-card" data-sport="nba">
+      <div class="game-card-top">
+        <span class="game-league">NBA Playoffs</span>
+        <span class="status-upcoming">7:30 PM ET</span>
+      </div>
+      <div class="game-card-body">
+        <div class="game-matchup">
+          <div class="team">
+            <span class="team-emoji">🍷</span>
+            <span class="team-name">Cleveland Cavaliers</span>
+            <span class="team-record">64-18</span>
+          </div>
+          <div class="vs-block">
+            <span class="vs-text">VS</span>
+            <span class="vs-time">7:30 PM</span>
+          </div>
+          <div class="team">
+            <span class="team-emoji">🦖</span>
+            <span class="team-name">Toronto Raptors</span>
+            <span class="team-record">29-53</span>
+          </div>
+        </div>
+      </div>
+      <div class="game-card-footer">
+        <div class="platform-badge">
+          <div class="platform-icon" style="background:#E31837; font-size:9px;">TNT</div>
+          TNT
+        </div>
+        <span class="badge-paid">PAID</span>
+        <a href="watch-nba-online-free-legal.html" class="watch-btn">Watch →</a>
+      </div>
+    </div>
+
+    <!-- Lakers vs Rockets -->
+    <div class="game-card" data-sport="nba">
+      <div class="game-card-top">
+        <span class="game-league">NBA</span>
+        <span class="status-upcoming">10:00 PM ET</span>
+      </div>
+      <div class="game-card-body">
+        <div class="game-matchup">
+          <div class="team">
+            <span class="team-emoji">💛</span>
+            <span class="team-name">LA Lakers</span>
+            <span class="team-record">45-37</span>
+          </div>
+          <div class="vs-block">
+            <span class="vs-text">VS</span>
+            <span class="vs-time">10:00 PM</span>
+          </div>
+          <div class="team">
+            <span class="team-emoji">🚀</span>
+            <span class="team-name">Houston Rockets</span>
+            <span class="team-record">52-30</span>
+          </div>
+        </div>
+      </div>
+      <div class="game-card-footer">
+        <div class="platform-badge">
+          <div class="platform-icon" style="background:#1B48E8; font-size:9px;">E+</div>
+          ESPN+
+        </div>
+        <span class="badge-paid">PAID</span>
+        <a href="watch-nba-online-free-legal.html" class="watch-btn">Watch →</a>
+      </div>
+    </div>
+
+    <!-- Flyers vs Penguins -->
+    <div class="game-card" data-sport="nhl">
+      <div class="game-card-top">
+        <span class="game-league">NHL</span>
+        <span class="status-upcoming">7:30 PM ET</span>
+      </div>
+      <div class="game-card-body">
+        <div class="game-matchup">
+          <div class="team">
+            <span class="team-emoji">🟠</span>
+            <span class="team-name">Philadelphia Flyers</span>
+            <span class="team-record">39-43</span>
+          </div>
+          <div class="vs-block">
+            <span class="vs-text">VS</span>
+            <span class="vs-time">7:30 PM</span>
+          </div>
+          <div class="team">
+            <span class="team-emoji">🐧</span>
+            <span class="team-name">Pittsburgh Penguins</span>
+            <span class="team-record">44-38</span>
+          </div>
+        </div>
+      </div>
+      <div class="game-card-footer">
+        <div class="platform-badge">
+          <div class="platform-icon" style="background:#1B48E8; font-size:9px;">E+</div>
+          ESPN+
+        </div>
+        <span class="badge-paid">PAID</span>
+        <a href="watch-nhl-online-free-legal.html" class="watch-btn">Watch →</a>
+      </div>
+    </div>
+
+    <!-- Rangers vs Yankees -->
+    <div class="game-card" data-sport="mlb">
+      <div class="game-card-top">
+        <span class="game-league">MLB</span>
+        <span class="status-upcoming">2:35 PM ET</span>
+      </div>
+      <div class="game-card-body">
+        <div class="game-matchup">
+          <div class="team">
+            <span class="team-emoji">⭐</span>
+            <span class="team-name">Texas Rangers</span>
+            <span class="team-record">18-13</span>
+          </div>
+          <div class="vs-block">
+            <span class="vs-text">VS</span>
+            <span class="vs-time">2:35 PM</span>
+          </div>
+          <div class="team">
+            <span class="team-emoji">🗽</span>
+            <span class="team-name">NY Yankees</span>
+            <span class="team-record">22-10</span>
+          </div>
+        </div>
+      </div>
+      <div class="game-card-footer">
+        <div class="platform-badge">
+          <div class="platform-icon" style="background:#003087; font-size:8px;">YES</div>
+          YES Network
+        </div>
+        <span class="badge-paid">PAID</span>
+        <a href="watch-mlb-online-free-legal.html" class="watch-btn">Watch →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VPN BANNER -->
+<div class="vpn-banner">
+  <div class="vpn-banner-inner">
+    <div class="vpn-left">
+      <div class="vpn-icon">🔒</div>
+      <div class="vpn-text">
+        <h3>Beat Geo-Blocks & Blackouts — Legally</h3>
+        <p>Local game blacked out? Abroad and can't access your subscription? A VPN is the <strong>100% legal fix</strong>. Our top pick for sports: NordVPN — fastest servers, works with every major sports app.</p>
+      </div>
+    </div>
+    <a href="best-vpn-sports-streaming.html" class="btn-primary" style="white-space:nowrap;flex-shrink:0;">
+      Get NordVPN → <span style="font-size:11px;opacity:0.8;display:block;font-weight:300;">$3.99/mo · 30-day guarantee</span>
+    </a>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="section-header">
+    <div class="section-title-block">
+      <span class="section-tag">Simple</span>
+      <h2 class="section-title">How This Works</h2>
+    </div>
+    <div class="section-line"></div>
+  </div>
+  <div class="steps-grid">
+    <div class="step">
+      <span class="step-num">01</span>
+      <span class="step-icon">🔍</span>
+      <div class="step-title">Find Your Game</div>
+      <p class="step-desc">Browse tonight's full schedule filtered by sport. Every major league updated in real-time. Search any team with our Where to Watch tool.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <span class="step-icon">📺</span>
+      <div class="step-title">See Which App Carries It</div>
+      <p class="step-desc">We tell you exactly which legal platform streams each game — ESPN+, Peacock, Paramount+, FuboTV, Apple TV+ and more. Free options flagged clearly.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <span class="step-icon">🏆</span>
+      <div class="step-title">Watch Legally</div>
+      <p class="step-desc">Click through to the official platform. No pop-ups, no malware, no ISP risk. Blacked out? Our VPN guide gets you around it — completely legally.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="platforms-section">
+  <div class="section-header">
+    <div class="section-title-block">
+      <span class="section-tag">Licensed Platforms</span>
+      <h2 class="section-title">Where to Watch</h2>
+    </div>
+    <div class="section-line"></div>
+  </div>
+  <div class="platforms-grid">
+    <a href="watch-nfl-online-free-legal.html" class="platform-card">
+      <div class="platform-logo" style="background:#1B48E8;">E+</div>
+      <span class="platform-name">ESPN+</span>
+      <span class="platform-price">from $11/mo</span>
+    </a>
+    <a href="watch-soccer-online-legal.html" class="platform-card">
+      <div class="platform-logo" style="background:#0052CC;">P+</div>
+      <span class="platform-name">Paramount+</span>
+      <span class="platform-price">from $7.99/mo</span>
+    </a>
+    <a href="watch-nfl-online-free-legal.html" class="platform-card">
+      <div class="platform-logo" style="background:#1a3c75; font-size:11px;">fubo</div>
+      <span class="platform-name">FuboTV</span>
+      <span class="platform-price">7-day FREE trial</span>
+    </a>
+    <a href="watch-mlb-online-free-legal.html" class="platform-card">
+      <div class="platform-logo" style="background:#1c1c1e;">🍎</div>
+      <span class="platform-name">Apple TV+</span>
+      <span class="platform-price">Free MLB Fridays</span>
+    </a>
+    <a href="watch-nfl-online-free-legal.html" class="platform-card">
+      <div class="platform-logo" style="background:#1CE783; color:#000; font-size:10px;">hulu</div>
+      <span class="platform-name">Hulu Live</span>
+      <span class="platform-price">from $82.99/mo</span>
+    </a>
+    <a href="watch-boxing-mma-online-legal.html" class="platform-card">
+      <div class="platform-logo" style="background:#F3000A; font-size:11px;">DAZN</div>
+      <span class="platform-name">DAZN</span>
+      <span class="platform-price">Boxing & MMA</span>
+    </a>
+  </div>
+</section>
+
+<!-- FREE STREAMS -->
+<section class="free-section">
+  <div class="section-header">
+    <div class="section-title-block">
+      <span class="section-tag">No Credit Card</span>
+      <h2 class="section-title">Free Legal Options</h2>
+    </div>
+    <div class="section-line"></div>
+  </div>
+  <div class="free-grid">
+    <div class="free-card">
+      <span class="free-card-icon">📺</span>
+      <div class="free-card-name">Pluto TV</div>
+      <p class="free-card-desc">24/7 live sports channels including NFL Channel, MLB Network and more. No signup required.</p>
+    </div>
+    <div class="free-card">
+      <span class="free-card-icon">🍎</span>
+      <div class="free-card-name">Apple TV+ MLB Fridays</div>
+      <p class="free-card-desc">Select MLB games every Friday on Apple TV+ are completely free — no Apple subscription needed.</p>
+    </div>
+    <div class="free-card">
+      <span class="free-card-icon">🦚</span>
+      <div class="free-card-name">Peacock Free Tier</div>
+      <p class="free-card-desc">Selected NFL, Premier League and other live events on Peacock's free ad-supported tier.</p>
+    </div>
+    <div class="free-card">
+      <span class="free-card-icon">📡</span>
+      <div class="free-card-name">OTA Antenna</div>
+      <p class="free-card-desc">ABC, CBS, NBC, FOX in full HD — free forever. Covers NFL, NBA Finals, World Series and more.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-header">
+    <div class="section-title-block">
+      <span class="section-tag">Common Questions</span>
+      <h2 class="section-title">FAQ</h2>
+    </div>
+    <div class="section-line"></div>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q"><span class="faq-q-text">Is Buffstreams safe to use?</span><span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Buffstreams hosts pirated streams and carries real risks: malware-laden ads, ISP monitoring, and potential legal exposure. Streams are also unreliable — they go down at the worst moments. Legal alternatives are cheaper than you think. See our <a href="buffstreams-alternatives-legal.html">Buffstreams alternatives guide</a>.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span class="faq-q-text">What happened to Buffstreams? Is it down?</span><span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Piracy streaming sites like Buffstreams regularly get taken down by rights holders and reappear under new domains — making them inherently unreliable. This site exists to give you a stable, legal alternative that will never disappear because we don't host pirated content.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span class="faq-q-text">What's the best legal alternative to Buffstreams?</span><span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">For all-in-one sports coverage, FuboTV is the closest legal equivalent — it covers NFL, NBA, NHL, MLB and soccer with a 7-day free trial. For individual sports, ESPN+ (NBA/NHL/UFC) or Paramount+ (soccer/CBS sports) are cheaper. See our full <a href="buffstreams-alternatives-legal.html">comparison guide</a>.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span class="faq-q-text">My local game is blacked out — what can I do legally?</span><span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Blackouts happen because of broadcast rights deals in your local market. The legal fix: connect to a VPN server in a different city, then open your official sports app — the blackout disappears. Our <a href="beat-sports-blackouts-legal.html">beat blackouts guide</a> walks through this step by step.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span class="faq-q-text">Is using a VPN for sports streaming legal?</span><span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Yes — using a VPN is legal in the US, UK, Canada, Australia and most countries. You're accessing a legitimate service you pay for from a different location. It may technically violate the streaming service's terms of service, but it is not illegal. See our <a href="best-vpn-sports-streaming.html">VPN guide</a> for more detail.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span class="faq-q-text">Which sports can I watch completely free and legally?</span><span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">More than you think. With a free OTA antenna: NFL on CBS/NBC/FOX/ABC, NBA Finals on ABC, MLB World Series on FOX. Without antenna: Pluto TV, Apple TV+ free MLB Fridays, Peacock free tier (select Premier League and NFL games), and YouTube official league channels. See our <a href="free-legal-sports-streaming-sites.html">full free streaming guide</a>.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fff;letter-spacing:1px;">The<span style="color:#E8213A;">Buff</span>Streams</div>
+        <p>An independent legal sports streaming guide. We help you find every game on a licensed, official platform. No piracy. No risk.</p>
+      </div>
+      <div class="footer-col">
+        <h4>By Sport</h4>
+        <ul>
+          <li><a href="watch-nfl-online-free-legal.html">Watch NFL</a></li>
+          <li><a href="watch-nba-online-free-legal.html">Watch NBA</a></li>
+          <li><a href="watch-nhl-online-free-legal.html">Watch NHL</a></li>
+          <li><a href="watch-mlb-online-free-legal.html">Watch MLB</a></li>
+          <li><a href="watch-soccer-online-legal.html">Watch Soccer</a></li>
+          <li><a href="watch-boxing-mma-online-legal.html">Watch Boxing/MMA</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="buffstreams-alternatives-legal.html">Buffstreams Alternatives</a></li>
+          <li><a href="free-legal-sports-streaming-sites.html">Free Streams Guide</a></li>
+          <li><a href="best-vpn-sports-streaming.html">Best VPN for Sports</a></li>
+          <li><a href="beat-sports-blackouts-legal.html">Beat Blackouts</a></li>
+          <li><a href="watch-us-sports-abroad.html">Watch Abroad</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Tools & Info</h4>
+        <ul>
+          <li><a href="index.html#schedule">Today's Schedule</a></li>
+          <li><a href="buffstreams-alternatives-legal.html">Where to Watch Guide</a></li>
+          <li><a href="free-legal-sports-streaming-sites.html">Free Legal Streams</a></li>
+          <li><a href="best-vpn-sports-streaming.html">VPN Guide</a></li>
+          <li><a href="beat-sports-blackouts-legal.html">Blackout Help</a></li>
+          <li><a href="watch-us-sports-abroad.html">Watch Abroad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 TheBuff Streams · Independent Streaming Guide · Not affiliated with Buffstreams or any piracy service</p>
+      <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#3A4A5A;">thebuffstreams.us</p>
+    </div>
+    <p class="footer-disclaimer">
+      Affiliate Disclosure: TheBuff Streams participates in affiliate programs including NordVPN, FuboTV, Hulu, and others. We may earn a commission if you sign up through our links at no extra cost to you. All recommendations are editorially independent. TheBuff Streams does not host, embed, or link to any unlicensed or pirated content.
+    </p>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+});
+(function animRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.game-card,.platform-card,.free-card,.step').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';ring.style.width='48px';ring.style.height='48px';ring.style.borderColor='rgba(232,33,58,0.8)';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(232,33,58,0.5)';});
+});
+
+// Sport filter
+document.getElementById('sportFilters').addEventListener('click', e=>{
+  const btn = e.target.closest('.sport-btn');
+  if(!btn) return;
+  document.querySelectorAll('.sport-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const sport = btn.dataset.sport;
+  document.querySelectorAll('.game-card').forEach(card=>{
+    card.style.display=(sport==='all'||card.dataset.sport===sport)?'':'none';
+  });
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.closest('.faq-item');
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
